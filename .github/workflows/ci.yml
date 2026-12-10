@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install textblob pyspellchecker
+      - run: pip install textblob==0.20.1 pyspellchecker==0.9.1 nltk==3.10.4
       - name: Spell-checker damage measurement reproduces
         run: python eval/spellcheck_damage.py && git diff --exit-code docs/results/spellcheck_damage.json
       - name: main.py compiles prompts without models

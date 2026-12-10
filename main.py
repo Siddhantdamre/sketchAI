@@ -5,7 +5,7 @@ Pipeline: Whisper transcript (or --text) -> witness compiler (docs/witness.mjs, 
 
 The old version ran TextBlob spelling "correction" on the Whisper transcript. That step is
 removed: on this repo's own lexicon it rewrites 32 of 144 descriptor words (goatee -> gate,
-blond -> blood, mullet -> bullet). See eval/spellcheck_damage.py and bench/spellcheck_damage.json.
+blond -> blood, mullet -> bullet). See eval/spellcheck_damage.py and docs/results/spellcheck_damage.json.
 
 Usage:
   python main.py --text "tall man, early 30s, short brown hair, goatee, no glasses"

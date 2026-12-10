@@ -6,8 +6,8 @@ already spelled. This script feeds them (a) every descriptor word the compiler k
 (bench/lexicon.json) and (b) the 24 hand-written descriptions, and records which
 descriptor words come out changed.
 
-Usage:  pip install textblob pyspellchecker
-        python eval/spellcheck_damage.py        # writes bench/spellcheck_damage.json
+Usage:  pip install textblob==0.20.1 pyspellchecker==0.9.1   (versions the committed result was made with)
+        python eval/spellcheck_damage.py        # writes docs/results/spellcheck_damage.json
 """
 import json
 import pathlib
@@ -72,7 +72,7 @@ out = {
     "descriptions_where_pyspellchecker_crashed": sum(1 for d in per_desc if d["pyspellchecker_error"]),
     "per_description": per_desc,
 }
-(ROOT / "bench" / "spellcheck_damage.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+(ROOT / "docs" / "results" / "spellcheck_damage.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 print(f"TextBlob.correct() changes {len(changed_tb)}/{len(lexicon)} descriptor words:")
 print("  " + ", ".join(f"{k}->{v}" for k, v in sorted(changed_tb.items())))

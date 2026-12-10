@@ -6,5 +6,5 @@ diffusers
 transformers
 accelerate
 # evaluation only
-textblob
-pyspellchecker
+textblob==0.20.1
+pyspellchecker==0.9.1
