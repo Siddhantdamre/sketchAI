@@ -1,0 +1,6 @@
+temp_audio.wav
+*.wav
+generated_sketches/
+__pycache__/
+.env
+node_modules/

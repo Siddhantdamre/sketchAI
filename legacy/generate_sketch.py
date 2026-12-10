@@ -1,7 +1,7 @@
 import whisper
 import speech_recognition as sr
 from spellchecker import SpellChecker
-from transformers import StableDiffusionPipeline
+from diffusers import StableDiffusionPipeline  # was: transformers (ImportError)
 import torch
 
 # Function to capture and transcribe speech
@@ -27,7 +27,7 @@ def capture_and_transcribe_speech():
 def correct_spelling(text):
     spell = SpellChecker()
     words = text.split()
-    corrected_text = " ".join([spell.correction(word) for word in words])
+    corrected_text = " ".join([spell.correction(word) or word for word in words])
     return corrected_text
 
 # Function to generate the sketch based on the description

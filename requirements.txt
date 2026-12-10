@@ -1,5 +1,10 @@
-SpeechRecognition
-transformers
+openai-whisper
+sounddevice
+scipy
 torch
 diffusers
-Flask
+transformers
+accelerate
+# evaluation only
+textblob
+pyspellchecker

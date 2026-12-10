@@ -1,72 +1,91 @@
-import whisper
-import torch
-from textblob import TextBlob
-from diffusers import StableDiffusionPipeline
-import sounddevice as sd
-import numpy as np
-import warnings
-from scipy.io.wavfile import write  # For saving audio data as a .wav file
-warnings.simplefilter('ignore', FutureWarning)
+"""sketchAI: spoken or typed witness description -> sketch variants.
+
+Pipeline: Whisper transcript (or --text) -> witness compiler (docs/witness.mjs, run with Node)
+-> one Stable Diffusion image per variant, with negated features in the negative prompt.
+
+The old version ran TextBlob spelling "correction" on the Whisper transcript. That step is
+removed: on this repo's own lexicon it rewrites 32 of 144 descriptor words (goatee -> gate,
+blond -> blood, mullet -> bullet). See eval/spellcheck_damage.py and bench/spellcheck_damage.json.
+
+Usage:
+  python main.py --text "tall man, early 30s, short brown hair, goatee, no glasses"
+  python main.py --text "..." --dry-run      # print the compiled prompts, load no models
+  python main.py                             # record 15 s from the microphone (needs whisper, sounddevice)
+"""
+import argparse
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
 
 
-# Function to capture and transcribe speech using Whisper
-def capture_and_transcribe_speech():
-    model = whisper.load_model("base")  # Use a larger model for better accuracy
+def capture_and_transcribe(seconds=15, samplerate=16000):
+    import sounddevice as sd
+    import whisper
+    from scipy.io.wavfile import write
 
-    print("Please describe the person...")
-
-    # Record audio using sounddevice
-    duration = 15  # seconds
-    samplerate = 16000  # Whisper's required sampling rate
-    audio_data = sd.rec(int(duration * samplerate), samplerate=samplerate, channels=1, dtype='int16')
+    model = whisper.load_model("base")
+    print(f"Describe the person ({seconds} s)...")
+    audio = sd.rec(int(seconds * samplerate), samplerate=samplerate, channels=1, dtype="int16")
     sd.wait()
-    print("Recording completed")
+    path = ROOT / "temp_audio.wav"  # git-ignored: recordings of a voice never belong in the repo
+    write(path, samplerate, audio)
+    text = model.transcribe(str(path))["text"]
+    print(f"Transcript: {text}")
+    return text
 
-    # Save the audio data to a .wav file
-    audio_file = "temp_audio.wav"
-    write(audio_file, samplerate, audio_data)  # Save audio as .wav
 
-    # Transcribe the audio using Whisper
-    print("Transcribing audio...")
-    result = model.transcribe(audio_file)
-    description_text = result["text"]
-    print(f"Captured Description: {description_text}")
-    return description_text
+def compile_description(text):
+    node = shutil.which("node")
+    if not node:
+        sys.exit("Node.js (>= 20) is needed to run the witness compiler (docs/cli.mjs).")
+    out = subprocess.run([node, str(ROOT / "docs" / "cli.mjs"), "--json"], input=text,
+                         capture_output=True, text=True, check=True, encoding="utf-8")
+    return json.loads(out.stdout)
 
-# Function to correct spelling errors in the transcribed text
-def correct_spelling(text):
-    blob = TextBlob(text)
-    corrected_text = blob.correct()  # Automatically corrects spelling
-    return str(corrected_text)
 
-# Function to generate the face sketch based on the description
-def generate_face_sketch(description_text):
-    try:
-        # Load the Stable Diffusion model
-        pipe = StableDiffusionPipeline.from_pretrained("runwayml/stable-diffusion-v1-5")
-        pipe.to("cuda" if torch.cuda.is_available() else "cpu")
+def generate(variants, negative_prompt, outdir, model_id="runwayml/stable-diffusion-v1-5"):
+    import torch
+    from diffusers import StableDiffusionPipeline
 
-        # Generate the image from the description
-        image = pipe(description_text).images[0]
+    pipe = StableDiffusionPipeline.from_pretrained(model_id)
+    pipe.to("cuda" if torch.cuda.is_available() else "cpu")
+    outdir.mkdir(exist_ok=True)
+    paths = []
+    for i, v in enumerate(variants, 1):
+        image = pipe(v["prompt"], negative_prompt=negative_prompt).images[0]
+        p = outdir / f"variant_{i}.png"
+        image.save(p)
+        paths.append(p)
+    return paths
 
-        # Display and save the image
-        image.show()
-        image_path = "generated_face_sketch.png"
-        image.save(image_path)
-        return image_path
-    except Exception as e:
-        print(f"An error occurred during sketch generation: {e}")
-        return None
 
-# Main workflow
-def main():
-    description_text = capture_and_transcribe_speech()  # Step 1: Capture speech and transcribe it
-    description_text = correct_spelling(description_text)  # Step 2: Correct spelling
-    image_path = generate_face_sketch(description_text)  # Step 3: Generate the face sketch
-    if image_path:
-        print(f"Sketch generated and saved at: {image_path}")
-    else:
-        print("Failed to generate the sketch.")
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--text", help="description text (skips the microphone)")
+    ap.add_argument("--dry-run", action="store_true", help="only print the compiled prompts")
+    ap.add_argument("--out", default="generated_sketches", help="output folder for images")
+    args = ap.parse_args(argv)
+
+    text = args.text or capture_and_transcribe()
+    c = compile_description(text)
+    for a in c["attributes"]:
+        print(f"  {a['status']:<8} {a['slot']}: {a['value']}")
+    if c["contradictions"]:
+        print("contradictions:", c["contradictions"])
+    print("not described (the model will invent these):", ", ".join(c["unspecified"]) or "none")
+    for i, v in enumerate(c["variants"], 1):
+        print(f"variant {i}: {v['prompt']}")
+    print("negative prompt:", c["negativePrompt"])
+    if args.dry_run:
+        return c
+    for p in generate(c["variants"], c["negativePrompt"], ROOT / args.out):
+        print("saved", p)
+    return c
+
 
 if __name__ == "__main__":
     main()
