@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Parser evaluation reproduces the committed result
+        run: node bench/eval.mjs > /dev/null && git diff --exit-code docs/results/parser_eval.json bench/lexicon.json
+      - run: node docs/cli.mjs "tall man, maybe a goatee, no glasses"
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install textblob pyspellchecker
+      - name: Spell-checker damage measurement reproduces
+        run: python eval/spellcheck_damage.py && git diff --exit-code docs/results/spellcheck_damage.json
+      - name: main.py compiles prompts without models
+        run: python main.py --text "Thirty-ish guy with a beard or stubble, wasn't wearing glasses" --dry-run
+      - run: python -m py_compile main.py eval/spellcheck_damage.py legacy/*.py

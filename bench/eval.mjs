@@ -37,7 +37,7 @@ const out = {
   lexiconSize: lexicon().length,
   errors,
 };
-writeFileSync(new URL('./parser_eval.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
+writeFileSync(new URL('../docs/results/parser_eval.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
 writeFileSync(new URL('./lexicon.json', import.meta.url), JSON.stringify(lexicon()) + '\n');
 console.log(`descriptions ${out.descriptions}, gold attributes ${out.goldAttributes}`);
 console.log(`precision ${(100 * out.precision).toFixed(1)}%  recall ${(100 * out.recall).toFixed(1)}%  status accuracy on found ${(100 * out.statusAccuracyOnFound).toFixed(1)}%`);
