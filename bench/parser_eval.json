@@ -3,12 +3,12 @@
  "goldAttributes": 137,
  "precision": 1,
  "recall": 0.9854014598540146,
- "statusAccuracyOnFound": 0.9703703703703703,
+ "statusAccuracyOnFound": 0.9851851851851852,
  "recallWithCorrectStatus": {
   "stated": {
    "gold": 108,
-   "correct": 105,
-   "rate": 0.9722222222222222
+   "correct": 107,
+   "rate": 0.9907407407407407
   },
   "hedged": {
    "gold": 19,
@@ -24,18 +24,6 @@
  "descriptionsContainingNegation": 10,
  "lexiconSize": 144,
  "errors": [
-  {
-   "text": "The suspect wore a balaclava so I couldn't see his face, but he was tall and muscular.",
-   "attr": "sex=male",
-   "gold": "stated",
-   "got": "negated"
-  },
-  {
-   "text": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
-   "attr": "sex=female",
-   "gold": "stated",
-   "got": "hedged"
-  },
   {
    "text": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
    "attr": "hair=shoulder-length",

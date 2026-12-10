@@ -113,6 +113,9 @@ export function parse(text) {
       if (!m) continue;
       if (slot === 'sex' && attrs.some(a => a.slot === 'sex')) continue; // pronouns repeat; first mention wins
       if (slot === 'headwear' && value === 'hood' && /hoodie(?! (was )?up)/.test(clause) && !/hood (was )?up/.test(clause)) continue;
+      // a pronoun is grammar, not a claim: "I couldn't see his face" does not negate "male",
+      // and "I think she was in her forties" hedges the age, not the sex
+      if (slot === 'sex' && /^(he|his|him|she|her)$/.test(m[0])) { attrs.push({ slot, value, status: 'stated', evidence: clause }); continue; }
       add(slot, typeof value === 'function' ? value(m) : value, clause, m.index);
     }
 
