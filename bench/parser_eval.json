@@ -1,0 +1,64 @@
+{
+ "descriptions": 24,
+ "goldAttributes": 137,
+ "precision": 1,
+ "recall": 0.9854014598540146,
+ "statusAccuracyOnFound": 0.9703703703703703,
+ "recallWithCorrectStatus": {
+  "stated": {
+   "gold": 108,
+   "correct": 105,
+   "rate": 0.9722222222222222
+  },
+  "hedged": {
+   "gold": 19,
+   "correct": 16,
+   "rate": 0.8421052631578947
+  },
+  "negated": {
+   "gold": 10,
+   "correct": 10,
+   "rate": 1
+  }
+ },
+ "descriptionsContainingNegation": 10,
+ "lexiconSize": 144,
+ "errors": [
+  {
+   "text": "The suspect wore a balaclava so I couldn't see his face, but he was tall and muscular.",
+   "attr": "sex=male",
+   "gold": "stated",
+   "got": "negated"
+  },
+  {
+   "text": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
+   "attr": "sex=female",
+   "gold": "stated",
+   "got": "hedged"
+  },
+  {
+   "text": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
+   "attr": "hair=shoulder-length",
+   "gold": "hedged",
+   "got": "stated"
+  },
+  {
+   "text": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
+   "attr": "hair=wavy",
+   "gold": "hedged",
+   "got": "stated"
+  },
+  {
+   "text": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
+   "attr": "hair_color=dark brown",
+   "gold": "hedged",
+   "got": "missed"
+  },
+  {
+   "text": "Short woman in her sixties, silver hair with bangs, freckled.",
+   "attr": "marks=freckles",
+   "gold": "stated",
+   "got": "missed"
+  }
+ ]
+}
