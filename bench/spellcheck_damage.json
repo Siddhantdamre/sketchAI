@@ -1,0 +1,288 @@
+{
+ "lexicon_size": 144,
+ "textblob_changed_words": {
+  "afro": "fro",
+  "auburn": "autumn",
+  "bangs": "banks",
+  "beanie": "blaine",
+  "birthmark": "birchbark",
+  "blond": "blood",
+  "braids": "brains",
+  "bun": "but",
+  "chiseled": "chiselled",
+  "cornrows": "sorrows",
+  "dreadlocks": "deadlock",
+  "dreads": "dreams",
+  "freckles": "freckled",
+  "goatee": "gate",
+  "hairline": "airline",
+  "heavyset": "heaviest",
+  "hijab": "hiram",
+  "jawline": "saline",
+  "lanky": "lank",
+  "locs": "loss",
+  "messy": "mess",
+  "mullet": "bullet",
+  "overweight": "overnight",
+  "slicked": "clicked",
+  "specs": "speck",
+  "spiky": "spike",
+  "stache": "tache",
+  "stocky": "stock",
+  "tan": "an",
+  "tanned": "manned",
+  "toque": "true",
+  "turban": "urban"
+ },
+ "pyspellchecker_changed_words": {
+  "heavy-set": "heavyset",
+  "hijab": "hijack",
+  "locs": "lots",
+  "stache": "stacie"
+ },
+ "pyspellchecker_returns_none": [
+  "broad-shouldered",
+  "clean-shaven",
+  "shoulder-length"
+ ],
+ "descriptions": 24,
+ "descriptions_where_textblob_lost_a_descriptor": 14,
+ "descriptions_where_pyspellchecker_crashed": 5,
+ "per_description": [
+  {
+   "text": "A tall man in his early thirties with short brown hair, a goatee and a scar on his left cheek. He was wearing a beanie.",
+   "textblob": "A tall man in his early thirties with short brown hair, a gate and a scar on his left cheek. He was wearing a blaine.",
+   "textblob_lost_descriptors": [
+    "beanie",
+    "goatee"
+   ],
+   "pyspellchecker": "A tall man in his early thirties with short brown hair a goatee and a scar on his left cheek He was wearing a beanie",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "She had long blonde or maybe light brown hair, no glasses. I think she had freckles.",
+   "textblob": "The had long blonde or maybe light brown hair, no glasses. I think she had freckled.",
+   "textblob_lost_descriptors": [
+    "freckles"
+   ],
+   "pyspellchecker": "She had long blonde or maybe light brown hair no glasses I think she had freckles",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "Clean-shaven guy, about 45 years old, heavyset, bald, wearing sunglasses and a baseball cap",
+   "textblob": "Clean-shaven guy, about 45 years old, heaviest, bald, wearing sunglasses and a baseball cap",
+   "textblob_lost_descriptors": [
+    "heavyset"
+   ],
+   "pyspellchecker": null,
+   "pyspellchecker_error": "TypeError: sequence item 0: expected str instance, NoneType found",
+   "pyspellchecker_lost_descriptors": null
+  },
+  {
+   "text": "He was short, maybe 5 foot 6, dark curly hair, a mustache, I am not sure about a tattoo on his neck.",
+   "textblob": "He was short, maybe 5 foot 6, dark curly hair, a mustache, I am not sure about a tattoo on his neck.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": "He was short maybe 5 foot i dark curly hair a mustache I am not sure about a tattoo on his neck",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "Thirty-ish guy with a beard or stubble, wasn't wearing glasses",
+   "textblob": "Thirty-is guy with a beard or stubble, wasn't wearing glasses",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": null,
+   "pyspellchecker_error": "TypeError: sequence item 0: expected str instance, NoneType found",
+   "pyspellchecker_lost_descriptors": null
+  },
+  {
+   "text": "Older woman, grey hair in a bun, round face, thin build, wearing glasses.",
+   "textblob": "Older woman, grey hair in a but, round face, thin build, wearing glasses.",
+   "textblob_lost_descriptors": [
+    "bun"
+   ],
+   "pyspellchecker": "Older woman grey hair in a bunk round face thin build wearing glasses",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": [
+    "bun"
+   ]
+  },
+  {
+   "text": "Young man, skinny, with a buzz cut and a piercing in his eyebrow. No facial hair.",
+   "textblob": "Young man, skinny, with a buzz cut and a piercing in his eyebrow. To facial hair.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": "Young man skinny with a buzz cut and a piercing in his eyebrows No facial hair",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "A woman in her late twenties, dark skin, braids, hazel eyes, a mole on her chin.",
+   "textblob": "A woman in her late twenties, dark skin, brains, hazel eyes, a mole on her chin.",
+   "textblob_lost_descriptors": [
+    "braids"
+   ],
+   "pyspellchecker": "A woman in her late twenties dark skin braids hazel eyes a mole on her chin",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "He had black hair. His hair was brown.",
+   "textblob": "He had black hair. His hair was brown.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": "He had black hair His hair was brown",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "Stocky guy, maybe in his fifties, receding hairline, a full beard, blue eyes.",
+   "textblob": "Stock guy, maybe in his cities, receding airline, a full beard, blue eyes.",
+   "textblob_lost_descriptors": [
+    "hairline",
+    "stocky"
+   ],
+   "pyspellchecker": "Stocky guys maybe in his fifties receding hairline a full beard blue eyes",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": [
+    "guy"
+   ]
+  },
+  {
+   "text": "The suspect wore a balaclava so I couldn't see his face, but he was tall and muscular.",
+   "textblob": "The suspect wore a balaclava so I couldn't see his face, but he was tall and muscular.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": "The suspect wore a balaclava so I couldn't see his face but he was tall and muscular",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "A teenage girl with red hair in a ponytail and freckles, wearing a hoodie with the hood up.",
+   "textblob": "A teenage girl with red hair in a ponytail and freckled, wearing a hood with the hood up.",
+   "textblob_lost_descriptors": [
+    "freckles"
+   ],
+   "pyspellchecker": "A teenage girl with red hair in a ponytail and freckles wearing a goodie with the hood up",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "Middle-aged man with a square jaw, pale complexion, sideburns and a scar on his forehead.",
+   "textblob": "Middle-aged man with a square jaw, pale complexion, sideburns and a scar on his forehead.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": null,
+   "pyspellchecker_error": "TypeError: sequence item 0: expected str instance, NoneType found",
+   "pyspellchecker_lost_descriptors": null
+  },
+  {
+   "text": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
+   "textblob": "I think she was in her forties, shoulder-length wavy hair, probably dark brown.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": null,
+   "pyspellchecker_error": "TypeError: sequence item 7: expected str instance, NoneType found",
+   "pyspellchecker_lost_descriptors": null
+  },
+  {
+   "text": "A man with dreadlocks, a goatee, and a tattoo on his right cheek. He did not have glasses.",
+   "textblob": "A man with deadlock, a gate, and a tattoo on his right cheek. He did not have glasses.",
+   "textblob_lost_descriptors": [
+    "dreadlocks",
+    "goatee"
+   ],
+   "pyspellchecker": "A man with dreadlocks a goatee and a tattoo on his right cheek He did not have glasses",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "Average height, medium build, short black hair, brown eyes, wearing a cap.",
+   "textblob": "Average height, medium build, short black hair, brown eyes, wearing a cap.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": "Average height medium build short black hair brown eyes wearing a cap",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "An elderly man, white hair, thick mustache, wrinkles, a hat.",
+   "textblob": "In elderly man, white hair, thick mustache, wrinkles, a hat.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": "An elderly man white hair thick mustache wrinkles a hate",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": [
+    "hat"
+   ]
+  },
+  {
+   "text": "She wore a headscarf and sunglasses; slim, maybe twenty-something.",
+   "textblob": "The wore a headscarf and sunglasses; slim, maybe twenty-something.",
+   "textblob_lost_descriptors": [
+    "she"
+   ],
+   "pyspellchecker": null,
+   "pyspellchecker_error": "TypeError: sequence item 8: expected str instance, NoneType found",
+   "pyspellchecker_lost_descriptors": null
+  },
+  {
+   "text": "Guy with a mullet and stubble, olive skin, around 6 foot 2.",
+   "textblob": "Buy with a bullet and stubble, olive skin, around 6 foot 2.",
+   "textblob_lost_descriptors": [
+    "guy",
+    "mullet"
+   ],
+   "pyspellchecker": "Guy with a mullet and stubble olive skin around 6 foot 2.",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "A woman with an afro, green or hazel eyes, no tattoos that I could see.",
+   "textblob": "A woman with an fro, green or hazel eyes, no tattoo that I could see.",
+   "textblob_lost_descriptors": [
+    "afro"
+   ],
+   "pyspellchecker": "A woman with an afro green or hazel eyes no tattoos that I could see",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "He looked about 25 years old, lanky, with messy blond hair and glasses.",
+   "textblob": "He looked about 25 years old, lank, with mess blood hair and glasses.",
+   "textblob_lost_descriptors": [
+    "blond",
+    "lanky",
+    "messy"
+   ],
+   "pyspellchecker": "He looked about 25 years old lanky with messy blond hair and glasses",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "Bald woman, heavy-set, with a birthmark on her neck, no glasses and no hat.",
+   "textblob": "Bald woman, heavy-set, with a birchbark on her neck, no glasses and no hat.",
+   "textblob_lost_descriptors": [
+    "birthmark"
+   ],
+   "pyspellchecker": "Bald woman heavyset with a birthmark on her neck no glasses and no hate",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": [
+    "hat",
+    "heavy-set"
+   ]
+  },
+  {
+   "text": "A man, I don't remember his hair, but he had a beard and a gaunt face.",
+   "textblob": "A man, I don't remember his hair, but he had a beard and a gaunt face.",
+   "textblob_lost_descriptors": [],
+   "pyspellchecker": "A man I don't remember his hair but he had a beard and a gaunt face",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  },
+  {
+   "text": "Short woman in her sixties, silver hair with bangs, freckled.",
+   "textblob": "Short woman in her sixties, silver hair with banks, freckled.",
+   "textblob_lost_descriptors": [
+    "bangs"
+   ],
+   "pyspellchecker": "Short woman in her sixties silver hair with bangs freckled",
+   "pyspellchecker_error": null,
+   "pyspellchecker_lost_descriptors": []
+  }
+ ]
+}
