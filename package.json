@@ -10,6 +10,6 @@
     "demo": "node bench/serve.mjs",
     "compile": "node docs/cli.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "license": "MIT"
 }
