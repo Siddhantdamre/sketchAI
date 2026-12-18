@@ -38,13 +38,20 @@
   "heavy-set": "heavyset",
   "hijab": "hijack",
   "locs": "lots",
-  "stache": "stacie"
+  "stache": "stacie | stacte | tache"
  },
  "pyspellchecker_returns_none": [
   "broad-shouldered",
   "clean-shaven",
   "shoulder-length"
  ],
+ "pyspellchecker_tied_candidates_run_dependent": {
+  "stache": [
+   "stacie",
+   "stacte",
+   "tache"
+  ]
+ },
  "descriptions": 24,
  "descriptions_where_textblob_lost_a_descriptor": 14,
  "descriptions_where_pyspellchecker_crashed": 5,

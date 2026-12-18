@@ -36,15 +36,35 @@ def words(text):
     return re.findall(r"[a-z][a-z'-]*", text.lower())
 
 
+def pyspell_top(word):
+    """All candidates spell.correction(word) could return, sorted.
+
+    correction() is max(candidates, key=frequency) over a *set*, so when
+    several candidates share the top frequency the winner depends on set
+    order, which changes with Python's per-process hash seed. The original
+    pipeline therefore gives different corrections on different runs; we
+    record every tied candidate instead of whichever one this run picked.
+    """
+    cands = spell.candidates(word)
+    if not cands:
+        return []
+    strip = spell._remove_diacritics  # same pre-filter correction() applies
+    pool = [c for c in cands if strip(c) == strip(word)] or list(cands)
+    top = max(spell[c] for c in pool)
+    return sorted(c for c in pool if spell[c] == top)
+
+
 # (a) single descriptor words
 changed_tb = {w: textblob_correct(w) for w in lexicon if textblob_correct(w).lower() != w}
-changed_ps, none_ps = {}, []
+changed_ps, none_ps, ties_ps = {}, [], {}
 for w in lexicon:
-    c = spell.correction(w)
-    if c is None:
+    top = pyspell_top(w)
+    if not top:
         none_ps.append(w)
-    elif c != w:
-        changed_ps[w] = c
+    elif top != [w]:
+        changed_ps[w] = top[0] if len(top) == 1 else " | ".join(top)
+        if len(top) > 1:
+            ties_ps[w] = top
 
 # (b) whole descriptions: which descriptor words present in the input are gone from the output
 lex = set(lexicon)
@@ -57,6 +77,8 @@ for it in items:
         ps = pyspell_correct(src)
         ps_error = None
         lost_ps = sorted({w for w in words(src) if w in lex} - set(words(ps)))
+        if any(len(pyspell_top(t)) > 1 for t in src.split()):
+            raise RuntimeError(f"run-dependent tie inside description: {src!r}")
     except TypeError as e:  # spell.correction returned None for some token
         ps, ps_error, lost_ps = None, f"TypeError: {e}", None
     per_desc.append({"text": src, "textblob": tb, "textblob_lost_descriptors": lost_tb,
@@ -67,6 +89,7 @@ out = {
     "textblob_changed_words": changed_tb,
     "pyspellchecker_changed_words": changed_ps,
     "pyspellchecker_returns_none": none_ps,
+    "pyspellchecker_tied_candidates_run_dependent": ties_ps,
     "descriptions": len(items),
     "descriptions_where_textblob_lost_a_descriptor": sum(1 for d in per_desc if d["textblob_lost_descriptors"]),
     "descriptions_where_pyspellchecker_crashed": sum(1 for d in per_desc if d["pyspellchecker_error"]),

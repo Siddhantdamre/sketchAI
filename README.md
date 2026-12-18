@@ -6,7 +6,7 @@
 
 sketchAI turns a spoken or typed description of a person ("tall guy, maybe thirty, beard or stubble, no glasses") into prompts for a text-to-image model.
 
-**Headline finding.** The original pipeline ran TextBlob spelling "correction" on the speech transcript before generating. On this repo's 144-word descriptor lexicon, that step **rewrites 32 words**: goatee→gate, blond→blood, mullet→bullet, cornrows→sorrows, beanie→blaine, hijab→hiram, turban→urban. It removed at least one descriptor from **14 of 24** test descriptions. The other script's pyspellchecker step **crashed on 5 of 24** (it joins `None` when a word is unknown). Reproduce with `python eval/spellcheck_damage.py` → [`docs/results/spellcheck_damage.json`](docs/results/spellcheck_damage.json).
+**Headline finding.** The original pipeline ran TextBlob spelling "correction" on the speech transcript before generating. On this repo's 144-word descriptor lexicon, that step **rewrites 32 words**: goatee→gate, blond→blood, mullet→bullet, cornrows→sorrows, beanie→blaine, hijab→hiram, turban→urban. It removed at least one descriptor from **14 of 24** test descriptions. The other script's pyspellchecker step **crashed on 5 of 24** (it joins `None` when a word is unknown). It is also not deterministic: for "stache" three candidates (stacie, stacte, tache) tie on frequency, and which one comes back depends on Python's per-process hash seed, so the same witness statement can produce different prompts on different runs. Reproduce with `python eval/spellcheck_damage.py` → [`docs/results/spellcheck_damage.json`](docs/results/spellcheck_damage.json).
 
 **What replaced it:** a compiler that keeps the witness's uncertainty instead of erasing it.
 
